@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NOIR & GILT — Identity Volume I</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --black:#0a0a0a;
+    --panel:#141413;
+    --ivory:#f6f4ee;
+    --paper:#fbfaf6;
+    --gold:#c6a15b;
+    --gold-soft:#e2cc9a;
+    --gray:#8d8a82;
+    --line-dark:rgba(255,255,255,0.10);
+    --line-light:rgba(0,0,0,0.12);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--black);
+    color:var(--ivory);
+    font-family:'Manrope',sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .serif{font-family:'Fraunces',serif;}
+
+  /* ---------- NAV ---------- */
+  .topnav{
+    position:sticky; top:0; z-index:50;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:18px 5vw;
+    background:rgba(10,10,10,0.86);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line-dark);
+  }
+  .brandmark{display:flex;align-items:center;gap:10px;font-family:'Fraunces',serif;letter-spacing:0.08em;font-size:15px;}
+  .brandmark .dot{width:6px;height:6px;background:var(--gold);border-radius:50%;}
+  .navlinks{display:flex;gap:26px;overflow-x:auto;scrollbar-width:none;}
+  .navlinks::-webkit-scrollbar{display:none;}
+  .navlinks a{color:var(--gray);text-decoration:none;font-size:11px;letter-spacing:0.12em;text-transform:uppercase;white-space:nowrap;transition:color .25s;}
+  .navlinks a:hover{color:var(--gold-soft);}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    padding:14vh 5vw 10vh;
+    max-width:1180px; margin:0 auto;
+    border-bottom:1px solid var(--line-dark);
+  }
+  .eyebrow{
+    font-size:11px; letter-spacing:0.28em; text-transform:uppercase;
+    color:var(--gold); margin-bottom:26px; display:flex; align-items:center; gap:14px;
+  }
+  .eyebrow::before{content:"";width:34px;height:1px;background:var(--gold);}
+  .hero h1{
+    font-family:'Fraunces',serif; font-weight:300; font-style:italic;
+    font-size:clamp(40px,7vw,92px); line-height:1.02; margin:0 0 28px;
+    letter-spacing:-0.01em;
+  }
+  .hero h1 span{font-style:normal;font-weight:600;color:var(--ivory);}
+  .hero p{max-width:560px;color:var(--gray);font-size:16px;line-height:1.75;margin:0 0 44px;}
+  .hero-meta{display:flex;gap:60px;flex-wrap:wrap;padding-top:36px;border-top:1px solid var(--line-dark);}
+  .hero-meta div h4{font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:var(--gray);margin:0 0 8px;font-weight:500;}
+  .hero-meta div p{margin:0;font-size:14px;color:var(--ivory);}
+
+  /* ---------- SECTION FRAME ---------- */
+  .case{
+    padding:11vh 5vw; max-width:1180px; margin:0 auto;
+    border-bottom:1px solid var(--line-dark);
+  }
+  .case-head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-bottom:64px;flex-wrap:wrap;}
+  .case-tag{font-size:11px;letter-spacing:0.24em;text-transform:uppercase;color:var(--gold);margin-bottom:14px;}
+  .case-title{font-family:'Fraunces',serif;font-size:clamp(30px,4.2vw,54px);font-weight:500;margin:0;color:var(--ivory);}
+  .case-sub{color:var(--gray);font-size:14px;max-width:300px;text-align:right;line-height:1.6;}
+
+  /* ---------- LOGO STAGE ---------- */
+  .stage{
+    display:grid; grid-template-columns:1fr 1fr; gap:1px;
+    background:var(--line-dark); margin-bottom:40px;
+    border:1px solid var(--line-dark);
+  }
+  .stage-tile{
+    aspect-ratio:16/10; display:flex; align-items:center; justify-content:center;
+    position:relative; padding:40px;
+  }
+  .stage-tile.dark{background:var(--panel);}
+  .stage-tile.light{background:var(--ivory);}
+  .stage-tile svg{width:auto;height:38%;max-width:70%;}
+  .stage-tile .wordmark{
+    position:absolute; bottom:28px; left:0; right:0; text-align:center;
+    font-size:12px; letter-spacing:0.32em; text-transform:uppercase;
+  }
+  .stage-tile.dark .wordmark{color:var(--ivory);}
+  .stage-tile.light .wordmark{color:var(--black);}
+  .stage-tile .tiny-corner{position:absolute;top:20px;left:22px;font-size:9px;letter-spacing:0.16em;text-transform:uppercase;color:var(--gray);}
+
+  .rationale{color:var(--gray);font-size:14.5px;line-height:1.85;max-width:640px;margin:0 0 56px;}
+  .rationale b{color:var(--gold-soft);font-weight:600;}
+
+  .mockups-label{font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:var(--gray);margin-bottom:22px;display:flex;align-items:center;gap:14px;}
+  .mockups-label::after{content:"";flex:1;height:1px;background:var(--line-dark);}
+
+  .mockups-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;}
+  @media (max-width:900px){.mockups-grid{grid-template-columns:1fr;} .stage{grid-template-columns:1fr;}}
+
+  .mock-card{
+    background:#0d0d0c; border:1px solid var(--line-dark); border-radius:2px;
+    padding:26px; display:flex; flex-direction:column; gap:16px;
+  }
+  .mock-card h5{margin:0;font-size:10px;letter-spacing:0.18em;text-transform:uppercase;color:var(--gray);font-weight:500;}
+
+  /* -- business card mock -- */
+  .bc-scene{position:relative;height:190px;display:flex;align-items:center;justify-content:center;}
+  .bcard{
+    width:210px;height:120px;border-radius:6px;position:absolute;
+    box-shadow:0 22px 40px rgba(0,0,0,0.55);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;padding:14px;
+  }
+  .bcard.front{background:linear-gradient(155deg,#171715,#0a0a0a);transform:rotate(-7deg) translate(-16px,10px);z-index:2;border:1px solid rgba(198,161,91,0.25);}
+  .bcard.back{background:var(--paper);transform:rotate(6deg) translate(20px,-8px);z-index:1;color:#1b1b1a;}
+  .bcard.front svg{width:26px;height:26px;margin-bottom:8px;}
+  .bcard.front .bc-name{font-size:8px;letter-spacing:0.22em;text-transform:uppercase;color:var(--ivory);}
+  .bcard.back .bc-role{font-family:'Fraunces',serif;font-size:11px;font-weight:500;margin-bottom:3px;}
+  .bcard.back .bc-info{font-size:6.6px;letter-spacing:0.06em;color:#5a564d;line-height:1.7;text-align:center;}
+  .bcard.back .bc-rule{width:26px;height:1px;background:var(--gold);margin:6px 0;}
+
+  /* -- storefront mock -- */
+  .sf-scene{height:190px;border-radius:2px;overflow:hidden;position:relative;
+    background:linear-gradient(180deg,#1c1b19 0%,#111110 55%,#08080790 100%);}
+  .sf-sky{position:absolute;inset:0 0 55% 0;background:linear-gradient(180deg,#2b2a27,#161513);}
+  .sf-awning{position:absolute;top:34%;left:8%;right:8%;height:8px;background:linear-gradient(90deg,var(--gold),var(--gold-soft),var(--gold));}
+  .sf-sign{
+    position:absolute;top:38%;left:50%;transform:translateX(-50%);
+    background:#0a0a09;border:1px solid rgba(198,161,91,0.4);
+    padding:10px 22px;display:flex;flex-direction:column;align-items:center;gap:5px;
+    box-shadow:0 0 22px rgba(198,161,91,0.18);
+  }
+  .sf-sign svg{width:22px;height:22px;}
+  .sf-sign span{font-size:7.5px;letter-spacing:0.24em;text-transform:uppercase;color:var(--gold-soft);}
+  .sf-windows{position:absolute;bottom:0;left:0;right:0;height:48%;display:grid;grid-template-columns:repeat(6,1fr);gap:4px;padding:8px 8%;}
+  .sf-windows div{background:linear-gradient(160deg,rgba(198,161,91,0.14),rgba(0,0,0,0.5));border:1px solid rgba(255,255,255,0.05);}
+  .sf-ground{position:absolute;bottom:0;left:0;right:0;height:6%;background:#050504;}
+
+  /* -- letterhead mock -- */
+  .lh-scene{height:190px;display:flex;align-items:center;justify-content:center;}
+  .lh-sheet{
+    width:150px;height:190px;background:var(--paper);color:#1b1b1a;
+    box-shadow:0 20px 44px rgba(0,0,0,0.55);
+    padding:16px 14px; position:relative;
+  }
+  .lh-sheet svg{width:16px;height:16px;}
+  .lh-sheet .lh-top{display:flex;align-items:center;gap:6px;margin-bottom:10px;}
+  .lh-sheet .lh-brand{font-family:'Fraunces',serif;font-size:8px;letter-spacing:0.14em;text-transform:uppercase;}
+  .lh-sheet .lh-rule{height:1px;background:#d8d3c6;margin:8px 0 12px;}
+  .lh-sheet .lh-line{height:3px;background:#e6e2d6;margin-bottom:6px;border-radius:1px;}
+  .lh-sheet .lh-line.short{width:60%;}
+  .lh-sheet .lh-foot{position:absolute;bottom:12px;left:14px;right:14px;text-align:center;font-size:5.4px;letter-spacing:0.18em;color:#9c9789;border-top:1px solid #e6e2d6;padding-top:8px;text-transform:uppercase;}
+
+  .gold{color:var(--gold);}
+
+  footer{padding:10vh 5vw 8vh;max-width:1180px;margin:0 auto;text-align:center;}
+  footer .fmark{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:22px;}
+  footer .fmark .dot{width:6px;height:6px;background:var(--gold);border-radius:50%;}
+  footer h3{font-family:'Fraunces',serif;font-weight:300;font-style:italic;font-size:26px;margin:0 0 10px;}
+  footer p{color:var(--gray);font-size:13px;letter-spacing:0.04em;}
+</style>
+</head>
+<body>
+
+<nav class="topnav">
+  <div class="brandmark"><span class="dot"></span> NOIR&nbsp;&amp;&nbsp;GILT STUDIO</div>
+  <div class="navlinks">
+    <a href="#realestate">Real Estate</a>
+    <a href="#ai">AI Agency</a>
+    <a href="#finance">Finance</a>
+    <a href="#restaurant">Restaurant</a>
+    <a href="#fitness">Fitness</a>
+    <a href="#fashion">Fashion</a>
+    <a href="#beauty">Beauty</a>
+    <a href="#construction">Construction</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="eyebrow">Identity Portfolio — Volume I</div>
+  <h1>Eight marks. <span>One discipline.</span><br>Restraint, rendered in gold.</h1>
+  <p>A collection of brand identities designed across eight industries, unified by a single point of view: minimal geometry, generous negative space, and gold used as punctuation rather than decoration. Every mark is built to survive at 12px and at the scale of a building façade.</p>
+  <div class="hero-meta">
+    <div><h4>Discipline</h4><p>Brand Identity &amp; Mark Design</p></div>
+    <div><h4>Palette</h4><p>Ink Black · Ivory · 18k Gold</p></div>
+    <div><h4>Format</h4><p>Vector, monoline, scalable</p></div>
+    <div><h4>Applications</h4><p>Card · Façade · Letterhead · Signage</p></div>
+  </div>
+</section>
+
+<!-- ============ 1. LUXURY REAL ESTATE ============ -->
+<section class="case" id="realestate">
+  <div class="case-head">
+    <div><div class="case-tag">01 — Luxury Real Estate</div><h2 class="case-title">Aurelio Estates</h2></div>
+    <div class="case-sub">A pediment reduced to three lines — the idea of architecture, not a picture of it.</div>
+  </div>
+
+  <div class="stage">
+    <div class="stage-tile dark">
+      <div class="tiny-corner">On Ink</div>
+      <svg viewBox="0 0 120 120" fill="none" stroke="#c6a15b" stroke-width="2.5" stroke-linecap="square">
+        <path d="M18,92 L60,20 L102,92"/>
+        <path d="M38,64 L82,64"/>
+      </svg>
+      <div class="wordmark">Aurelio Estates</div>
+    </div>
+    <div class="stage-tile light">
+      <div class="tiny-corner">On Ivory</div>
+      <svg viewBox="0 0 120 120" fill="none" stroke="#0a0a0a" stroke-width="2.5" stroke-linecap="square">
+        <path d="M18,92 L60,20 L102,92"/>
+        <path d="M38,64 L82,64"/>
+      </svg>
+      <div class="wordmark">Aurelio Estates</div>
+    </div>
+  </div>
+
+  <p class="rationale">The mark is a single gable line — <b>an "A" and a pediment at once</b> — drawn without a single curve, so it reads as confidently on a for-sale sign as it does embossed on a card. The crossbar sits high, leaving air beneath it: a nod to threshold, entry, arrival.</p>
+
+  <div class="mockups-label">Applications</div>
+  <div class="mockups-grid">
+    <div class="mock-card"><h5>Business Card</h5>
+      <div class="bc-scene">
+        <div class="bcard front"><svg viewBox="0 0 120 120" fill="none" stroke="#c6a15b" stroke-width="4"><path d="M18,92 L60,20 L102,92"/><path d="M38,64 L82,64"/></svg><div class="bc-name">Aurelio Estates</div></div>
+        <div class="bcard back"><div class="bc-role">J. Whitfield</div><div class="bc-rule"></div><div class="bc-info">Principal Broker<br>+1 212 555 0148<br>aurelioestates.com</div></div>
+      </div>
+    </div>
+    <div class="mock-card"><h5>Façade &amp; Signage</h5>
+      <div class="sf-scene"><div class="sf-sky"></div><div class="sf-awning"></div>
+        <div class="sf-sign"><svg viewBox="0 0 120 120" fill="none" stroke="#c6a15b" stroke-width="6"><path d="M18,92 L60,20 L102,92"/><path d="M38,64 L82,64"/></svg><span>Aurelio</span></div>
+        <div class="sf-windows"><div></div><div></div><div></div><div></div><div></div><div></div></div>
+        <div class="sf-ground"></div>
+      </div>
+    </div>
+    <div class="mock-card"><h5>Letterhead</h5>
+      <div class="lh-scene"><div class="lh-sheet">
+        <div class="lh-top"><svg viewBox="0 0 120 120" fill="none" stroke="#0a0a0a" stroke-width="6"><path d="M18,92 L60,20 L102,92"/><path d="M38,64 L82,64"/></svg><span class="lh-brand">Aurelio Estates</span></div>
+        <div class="lh-rule"></div>
+        <div class="lh-line"></div><div class="lh-line"></div><div class="lh-line short"></div>
+        <div class="lh-line" style="margin-top:14px;"></div><div class="lh-line short"></div>
+        <div class="lh-foot">125 Meridian Ave, Suite 4</div>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 2. AI AGENCY ============ -->
+<section class="case" id="ai">
+  <div class="case-head">
+    <div><div class="case-tag">02 — Artificial Intelligence</div><h2 class="case-title">loom</h2></div>
+    <div class="case-sub">Three nodes, one signal — intelligence as quiet infrastructure, not spectacle.</div>
+  </div>
+
+  <div class="stage">
+    <div class="stage-tile dark">
+      <div class="tiny-corner">On Ink</div>
+      <svg viewBox="0 0 120 120" fill="none" stroke="#c6a15b" stroke-width="2.5">
+        <path d="M60,28 L30,86 L90,86 Z"/>
+        <circle cx="60" cy="28" r="5"/><circle cx="30" cy="86" r="5"/><circle cx="90" cy="86" r="5"/>
+        <circle cx="60" cy="68" r="3" fill="#c6a15b"/>
+        <path d="M60,33 L60,65 M35,83 L58,69 M85,83 L62,69"/>
+      </svg>
+      <div class="wordmark">loom</div>
+    </div>
+    <div class="stage-tile light">
+      <div class="tiny-corner">On Ivory</div>
+      <svg viewBox="0 0 120 120" fill="none" stroke="#0a0a0a" stroke-width="2.5">
+        <path d="M60,28 L30,86 L90,86 Z"/>
+        <circle cx="60" cy="28" r="5"/><circle cx="30" cy="86" r="5"/><circle cx="90" cy="86" r="5"/>
+        <circle cx="60" cy="68" r="3" fill="#0a0a0a"/>
+        <path d="M60,33 L60,65 M35,83 L58,69 M85,83 L62,69"/>
+      </svg>
+      <div class="wordmark">loom</div>
+    </div>
+  </div>
+
+  <p class="rationale">A triangulated node structure with a fourth point at its centre — <b>a synapse, not a circuit board</b>. Lowercase wordmark keeps the tone human and approachable, deliberately at odds with the cold-tech clichés of the category.</p>
+
+  <div class="mockups-label">Applications</div>
+  <div class="mockups-grid">
+    <div class="mock-card"><h5>Business Card</h5>
+      <div class="bc-scene">
+        <div class="bcard front"><svg viewBox="0 0 120 120" fill="none" stroke="#c6a15b" stroke-width="4"><path d="M60,28 L30,86 L90,86 Z"/><circle cx="60" cy="28" r="6"/><circle cx="30" cy="86" r="6"/><circle cx="90" cy="86" r="6"/><path d="M60,34 L60,80"/></svg><div class="bc-name">loom</div></div>
+        <div class="bcard back"><div class="bc-role">Dana Ilić</div><div class="bc-rule"></div><div class="bc-info">Head of Partnerships<br>dana@loom.ai<br>loom.ai</div></div>
+      </div>
+    </div>
+    <div class="mock-card"><h5>Studio Entrance &amp; Signage</h5>
+      <div class="sf-scene"><div class="sf-sky"></div><div class="sf-awning"></div>
+        <div class="sf-sign"><svg viewBox="0 0 120 120" fill="none" stroke="#c6a15b" stroke-width="6"><path d="M60,28 L30,86 L90,86 Z"/><circle cx="60" cy="28" r="7"/><circle cx="30" cy="86" r="7"/><circle cx="90" cy="86" r="7"/></svg><span>loom</span></div>
+        <div class="sf-windows"><div></div><div></div><div></div><div></div><div></div><div></div></div>
+        <div class="sf-ground"></div>
+      </div>
+    </div>
+    <div class="mock-card"><h5>Letterhead</h5>
+      <div class="lh-scene"><div class="lh-sheet">
+        <div class="lh-top"><svg viewBox="0 0 120 120" fill="none" stroke="#0a0a0a" stroke-width="6"><path d="M60,28 L30,86 L90,86 Z"/><circle cx="60" cy="28" r="7"/><circle cx="30" cy="86" r="7"/><circle cx="90" cy="86" r="7"/></svg><span class="lh-brand">loom</span></div>
+        <div class="lh-rule"></div>
+        <div class="lh-line"></div><div class="lh-line"></div><div class="lh-line short"></div>
+        <div class="lh-line" style="margin-top:14px;"></div><div class="lh-line short"></div>
+        <div class="lh-foot">loom.ai — San Francisco</div>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 3. FINANCE ============ -->
+<section class="case" id="finance">
+  <div class="case-head">
+    <div><div class="case-tag">03 — Finance &amp; Capital</div><h2 class="case-title">Sterling &amp; Co.</h2></div>
+    <div class="case-sub">Growth, drawn as three bars inside a single held line — confidence without a chart.</div>
+  </div>
+
+  <div class="stage">
+    <div class="stage-tile dark">
+      <div class="tiny-corner">On Ink</div>
+      <svg viewBox="0 0 120 120" fill="none" stroke="#c6a15b" stroke-width="2.5">
+        <circle cx="60" cy="60" r="44"/>
+        <path d="M42,78 L42,58 M60,78 L60,46 M78,78 L78,34"/>
+      </svg>
+      <div class="wordmark">Sterling &amp; Co.</div>
+    </div>
+    <div class="stage-tile light">
+      <div class="tiny-corner">On Ivory</div>
+      <svg viewBox="0 0 120 120" fill="none" stroke="#0a0a0a" stroke-width="2.5">
+        <circle cx="60" cy="60" r="44"/>
+        <path d="M42,78 L42,58 M60,78 L60,46 M78,78 L78,34"/>
+      </svg>
+      <div class="wordmark">Sterling &amp; Co.</div>
+    </div>
+  </div>
+
+  <p class="rationale">The circle is a coin, a seal, a full stop — <b>the oldest trust signal in finance</b>. Three ascending strokes inside it suggest performance without resorting to an arrow or a percentage sign, so the mark ages well past any single market cycle.</p>
+
+  <div class="mockups-label">Applications</div>
+  <div class="mockups-grid">
+    <div class="mock-card"><h5>Business Card</h5>
+      <div class="bc-scene">
+        <div class="bcard front"><svg viewBox="0 0 120 120" fill="none" stroke="#c6a15b" stroke-width="4"><circle cx="60" cy="60" r="42"/><path d="M45,76 L45,58 M60,76 L60,44 M75,76 L75,32"/></svg><div class="bc-name">Sterling &amp; Co.</div></div>
+        <div class="bcard back"><div class="bc-role">M. Okafor, CFA</div><div class="bc-rule"></div><div class="bc-info">Managing Partner<br>+1 646 555 0192<br>sterlingandco.com</div></div>
+      </div>
+    </div>
+    <div class="mock-card"><h5>Office Façade &amp; Signage</h5>
+      <div class="sf-scene"><div class="sf-sky"></div><div class="sf-awning"></div>
+        <div class="sf-sign"><svg viewBox="0 0 120 120" fill="none" stroke="#c6a15b" stroke-width="6"><circle cx="60" cy="60" r="42"/><path d="M45,76 L45,58 M60,76 L60,44 M75,76 L75,32"/></svg><span>Sterling</span></div>
+        <div class="sf-windows"><div></div><div></div><div></div><div></div><div></div><div></div></div>
+        <div class="sf-ground"></div>
+      </div>
+    </div>
+    <div class="mock-card"><h5>Letterhead</h5>
+      <div class="lh-scene"><div class="lh-sheet">
+        <div class="lh-top"><svg viewBox="0 0 120 120" fill="none" stroke="#0a0a0a" stroke-width="6"><circle cx="60" cy="60" r="42"/><path d="M45,76 L45,58 M60,76 L60,44 M75,76 L75,32"/></svg><span class="lh-brand">Sterling &amp; Co.</span></div>
+        <div class="lh-rule"></div>
+        <div class="lh-line"></div><div class="lh-line"></div><div class="lh-line short"></div>
+        <div class="lh-line" style="margin-top:14px;"></div><div class="lh-line short"></div>
+        <div class="lh-foot">One Meridian Plaza, Floor 42</div>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 4. RESTAURANT ============ -->
+<section class="case" id="restaurant">
+  <div class="case-head">
+    <div><div class="case-tag">04 — Restaurant &amp; Hospitality</div><h2 class="case-title">Ember &amp; Oak</h2></div>
+    <div class="case-sub">An open flame, drawn with a single unclosed line — warmth that never quite settles.</div>
+  </div>
+
+  <div class="stage">
+    <div class="stage-tile dark">
+      <div class="tiny-corner">On Ink</div>
+      <svg viewBox="0 0 120 120" fill="none" stroke="#c6a15b" stroke-width="2.5" stroke-linecap="round">
+        <path d="M46,94 C44,66 42,52 60,22 C78,52 76,66 74,94"/>
+      </svg>
+      <div class="wordmark">Ember &amp; Oak</div>
+    </div>
+    <div class="stage-tile light">
+      <div class="tiny-corner">On Ivory</div>
+      <svg viewBox="0 0 120 120" fill="none" stroke="#0a0a0a" stroke-width="2.5" stroke-linecap="round">
+        <path d="M46,94 C44,66 42,52 60,22 C78,52 76,66 74,94"/>
+      </svg>
+      <div class="wordmark">Ember &amp; Oak</div>
+    </div>
+  </div>
+
+  <p class="rationale">Rather than a filled flame icon, the line is left open at the base — <b>a fire that's alive, not iconographic</b>. It reduces beautifully to a single-colour foil stamp on dark stock, and reads equally well as an ember or as smoke rising from an oak-fired grill.</p>
+
+  <div class="mockups-label">Applications</div>
+  <div class="mockups-grid">
+    <div class="mock-card"><h5>Business Card</h5>
+      <div class="bc-scene">
+        <div class="bcard front"><svg viewBox="0 0 120 120" fill="none" stroke="#c6a15b" stroke-width="4" stroke-linecap="round"><path d="M46,94 C44,66 42,52 60,22 C78,52 76,66 74,94"/></svg><div class="bc-name">Ember &amp; Oak</div></div>
+        <div class="bcard back"><div class="bc-role">Chef R. Alden</div><div class="bc-rule"></div><div class="bc-info">Executive Chef<br>Reservations 212 555 0177<br>emberandoak.com</div></div>
+      </div>
+    </div>
+    <div class="mock-card"><h5>Storefront &amp; Signage</h5>
+      <div class="sf-scene"><div class="sf-sky"></div><div class="sf-awning"></div>
+        <div class="sf-sign"><svg viewBox="0 0 120 120" fill="none" stroke="#c6a15b" stroke-width="6" stroke-linecap="round"><path d="M46,94 C44,66 42,52 60,22 C78,52 76,66 74,94"/></svg><span>Ember</span></div>
+        <div class="sf-windows"><div></div><div></div><div></div><div></div><div></div><div></div></div>
+        <div class="sf-ground"></div>
+      </div>
+    </div>
+    <div class="mock-card"><h5>Letterhead</h5>
+      <div class="lh-scene"><div class="lh-sheet">
+        <div class="lh-top"><svg viewBox="0 0 120 120" fill="none" stroke="#0a0a0a" stroke-width="6" stroke-linecap="round"><path d="M46,94 C44,66 42,52 60,22 C78,52 76,66 74,94"/></svg><span class="lh-brand">Ember &amp; Oak</span></div>
+        <div class="lh-rule"></div>
+        <div class="lh-line"></div><div class="lh-line"></div><div class="lh-line short"></div>
+        <div class="lh-line" style="margin-top:14px;"></div><div class="lh-line short"></div>
+        <div class="lh-foot">9 Foundry Lane, Brooklyn</div>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 5. FITNESS ============ -->
+<section class="case" id="fitness">
+  <div class="case-head">
+    <div><div class="case-tag">05 — Fitness &amp; Performance</div><h2 class="case-title">APEX ATHLETICS</h2></div>
+    <div class="case-sub">A summit and an ascent line, held in tension — the mark is never at rest.</div>
+  </div>
+
+  <div class="stage">
+    <div class="stage-tile dark">
+      <div class="tiny-corner">On Ink</div>
+      <svg viewBox="0 0 120 120" fill="none" stroke="#c6a15b" stroke-width="2.5" stroke-linecap="square">
+        <path d="M16,88 L60,24 L104,88"/>
+        <path d="M30,66 L86,40"/>
+        <path d="M86,40 L74,42 M86,40 L82,52"/>
+      </svg>
+      <div class="wordmark">Apex Athletics</div>
+    </div>
+    <div class="stage-tile light">
+      <div class="tiny-corner">On Ivory</div>
+      <svg viewBox="0 0 120 120" fill="none" stroke="#0a0a0a" stroke-width="2.5" stroke-linecap="square">
+        <path d="M16,88 L60,24 L104,88"/>
+        <path d="M30,66 L86,40"/>
+        <path d="M86,40 L74,42 M86,40 L82,52"/>
+      </svg>
+      <div class="wordmark">Apex Athletics</div>
+    </div>
+  </div>
+
+  <p class="rationale">The peak is drawn as an "A" for Apex; the diagonal arrow cutting through it is <b>the only curve-free way to say "progress"</b> without a cliché finish-line ribbon. Heavy tracked caps in the wordmark carry the discipline the mark implies.</p>
+
+  <div class="mockups-label">Applications</div>
+  <div class="mockups-grid">
+    <div class="mock-card"><h5>Business Card</h5>
+      <div class="bc-scene">
+        <div class="bcard front"><svg viewBox="0 0 120 120" fill="none" stroke="#c6a15b" stroke-width="4"><path d="M16,88 L60,24 L104,88"/><path d="M30,66 L86,40"/></svg><div class="bc-name">Apex Athletics</div></div>
+        <div class="bcard back"><div class="bc-role">T. Reyes</div><div class="bc-rule"></div><div class="bc-info">Head Coach<br>+1 310 555 0134<br>apexathletics.com</div></div>
+      </div>
+    </div>
+    <div class="mock-card"><h5>Gym Façade &amp; Signage</h5>
+      <div class="sf-scene"><div class="sf-sky"></div><div class="sf-awning"></div>
+        <div class="sf-sign"><svg viewBox="0 0 120 120" fill="none" stroke="#c6a15b" stroke-width="6"><path d="M16,88 L60,24 L104,88"/><path d="M30,66 L86,40"/></svg><span>Apex</span></div>
+        <div class="sf-windows"><div></div><div></div><div></div><div></div><div></div><div></div></div>
+        <div class="sf-ground"></div>
+      </div>
+    </div>
+    <div class="mock-card"><h5>Letterhead</h5>
+      <div class="lh-scene"><div class="lh-sheet">
+        <div class="lh-top"><svg viewBox="0 0 120 120" fill="none" stroke="#0a0a0a" stroke-width="6"><path d="M16,88 L60,24 L104,88"/><path d="M30,66 L86,40"/></svg><span class="lh-brand">Apex Athletics</span></div>
+        <div class="lh-rule"></div>
+        <div class="lh-line"></div><div class="lh-line"></div><div class="lh-line short"></div>
+        <div class="lh-line" style="margin-top:14px;"></div><div class="lh-line short"></div>
+        <div class="lh-foot">Performance Center — Austin</div>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 6. FASHION ============ -->
+<section class="case" id="fashion">
+  <div class="case-head">
+    <div><div class="case-tag">06 — Fashion House</div><h2 class="case-title">Maison Noir</h2></div>
+    <div class="case-sub">A lozenge and a single thread — the silhouette of a button, held at the centre.</div>
+  </div>
+
+  <div class="stage">
+    <div class="stage-tile dark">
+      <div class="tiny-corner">On Ink</div>
+      <svg viewBox="0 0 120 120" fill="none" stroke="#c6a15b" stroke-width="2">
+        <path d="M60,18 L96,60 L60,102 L24,60 Z"/>
+        <circle cx="60" cy="60" r="3" fill="#c6a15b"/>
+        <path d="M24,60 L96,60"/>
+      </svg>
+      <div class="wordmark">Maison Noir</div>
+    </div>
+    <div class="stage-tile light">
+      <div class="tiny-corner">On Ivory</div>
+      <svg viewBox="0 0 120 120" fill="none" stroke="#0a0a0a" stroke-width="2">
+        <path d="M60,18 L96,60 L60,102 L24,60 Z"/>
+        <circle cx="60" cy="60" r="3" fill="#0a0a0a"/>
+        <path d="M24,60 L96,60"/>
+      </svg>
+      <div class="wordmark">Maison Noir</div>
+    </div>
+  </div>
+
+  <p class="rationale">A rotated square is the quietest shape in geometry — <b>elegant without trying</b>. The single horizontal thread through its centre is the only ornament allowed, echoing a seam line. Hairline weight keeps it couture rather than corporate.</p>
+
+  <div class="mockups-label">Applications</div>
+  <div class="mockups-grid">
+    <div class="mock-card"><h5>Business Card</h5>
+      <div class="bc-scene">
+        <div class="bcard front"><svg viewBox="0 0 120 120" fill="none" stroke="#c6a15b" stroke-width="3"><path d="M60,18 L96,60 L60,102 L24,60 Z"/><path d="M24,60 L96,60"/></svg><div class="bc-name">Maison Noir</div></div>
+        <div class="bcard back"><div class="bc-role">Atelier Paris</div><div class="bc-rule"></div><div class="bc-info">By Appointment<br>+33 1 55 01 04 88<br>maisonnoir.fr</div></div>
+      </div>
+    </div>
+    <div class="mock-card"><h5>Boutique Façade &amp; Signage</h5>
+      <div class="sf-scene"><div class="sf-sky"></div><div class="sf-awning"></div>
+        <div class="sf-sign"><svg viewBox="0 0 120 120" fill="none" stroke="#c6a15b" stroke-width="4"><path d="M60,18 L96,60 L60,102 L24,60 Z"/><path d="M24,60 L96,60"/></svg><span>Maison Noir</span></div>
+        <div class="sf-windows"><div></div><div></div><div></div><div></div><div></div><div></div></div>
+        <div class="sf-ground"></div>
+      </div>
+    </div>
+    <div class="mock-card"><h5>Letterhead</h5>
+      <div class="lh-scene"><div class="lh-sheet">
+        <div class="lh-top"><svg viewBox="0 0 120 120" fill="none" stroke="#0a0a0a" stroke-width="4"><path d="M60,18 L96,60 L60,102 L24,60 Z"/><path d="M24,60 L96,60"/></svg><span class="lh-brand">Maison Noir</span></div>
+        <div class="lh-rule"></div>
+        <div class="lh-line"></div><div class="lh-line"></div><div class="lh-line short"></div>
+        <div class="lh-line" style="margin-top:14px;"></div><div class="lh-line short"></div>
+        <div class="lh-foot">Rue Cambon 12, Paris</div>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 7. BEAUTY ============ -->
+<section class="case" id="beauty">
+  <div class="case-head">
+    <div><div class="case-tag">07 — Beauty &amp; Skincare</div><h2 class="case-title">lumière</h2></div>
+    <div class="case-sub">A vesica of two arcs — light held in a single petal.</div>
+  </div>
+
+  <div class="stage">
+    <div class="stage-tile dark">
+      <div class="tiny-corner">On Ink</div>
+      <svg viewBox="0 0 120 120" fill="none" stroke="#c6a15b" stroke-width="2">
+        <path d="M60,22 A46,46 0 0,1 60,98 A46,46 0 0,1 60,22 Z"/>
+      </svg>
+      <div class="wordmark">lumière</div>
+    </div>
+    <div class="stage-tile light">
+      <div class="tiny-corner">On Ivory</div>
+      <svg viewBox="0 0 120 120" fill="none" stroke="#0a0a0a" stroke-width="2">
+        <path d="M60,22 A46,46 0 0,1 60,98 A46,46 0 0,1 60,22 Z"/>
+      </svg>
+      <div class="wordmark">lumière</div>
+    </div>
+  </div>
+
+  <p class="rationale">Two intersecting arcs form a petal, a drop, and an almond eye at once — <b>reduction rather than invention</b>. Left unfilled, it becomes a lens for whatever colour or packaging sits behind it, letting the mark travel from a serum label to a spa door without redesign.</p>
+
+  <div class="mockups-label">Applications</div>
+  <div class="mockups-grid">
+    <div class="mock-card"><h5>Business Card</h5>
+      <div class="bc-scene">
+        <div class="bcard front"><svg viewBox="0 0 120 120" fill="none" stroke="#c6a15b" stroke-width="3"><path d="M60,22 A44,44 0 0,1 60,98 A44,44 0 0,1 60,22 Z"/></svg><div class="bc-name">lumière</div></div>
+        <div class="bcard back"><div class="bc-role">Founder, C. Béra</div><div class="bc-rule"></div><div class="bc-info">Skin &amp; Wellness<br>+1 415 555 0166<br>lumiere-studio.com</div></div>
+      </div>
+    </div>
+    <div class="mock-card"><h5>Studio Façade &amp; Signage</h5>
+      <div class="sf-scene"><div class="sf-sky"></div><div class="sf-awning"></div>
+        <div class="sf-sign"><svg viewBox="0 0 120 120" fill="none" stroke="#c6a15b" stroke-width="5"><path d="M60,22 A44,44 0 0,1 60,98 A44,44 0 0,1 60,22 Z"/></svg><span>lumière</span></div>
+        <div class="sf-windows"><div></div><div></div><div></div><div></div><div></div><div></div></div>
+        <div class="sf-ground"></div>
+      </div>
+    </div>
+    <div class="mock-card"><h5>Letterhead</h5>
+      <div class="lh-scene"><div class="lh-sheet">
+        <div class="lh-top"><svg viewBox="0 0 120 120" fill="none" stroke="#0a0a0a" stroke-width="5"><path d="M60,22 A44,44 0 0,1 60,98 A44,44 0 0,1 60,22 Z"/></svg><span class="lh-brand">lumière</span></div>
+        <div class="lh-rule"></div>
+        <div class="lh-line"></div><div class="lh-line"></div><div class="lh-line short"></div>
+        <div class="lh-line" style="margin-top:14px;"></div><div class="lh-line short"></div>
+        <div class="lh-foot">Studio No. 3, San Francisco</div>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 8. CONSTRUCTION ============ -->
+<section class="case" id="construction">
+  <div class="case-head">
+    <div><div class="case-tag">08 — Construction &amp; Engineering</div><h2 class="case-title">IRONCLAD BUILDERS</h2></div>
+    <div class="case-sub">A structural angle and its brace — the logic of a bracket made visible.</div>
+  </div>
+
+  <div class="stage">
+    <div class="stage-tile dark">
+      <div class="tiny-corner">On Ink</div>
+      <svg viewBox="0 0 120 120" fill="none" stroke="#c6a15b" stroke-width="4" stroke-linecap="square">
+        <path d="M24,96 L24,32 L92,32"/>
+        <path d="M24,64 L58,32"/>
+      </svg>
+      <div class="wordmark">Ironclad Builders</div>
+    </div>
+    <div class="stage-tile light">
+      <div class="tiny-corner">On Ivory</div>
+      <svg viewBox="0 0 120 120" fill="none" stroke="#0a0a0a" stroke-width="4" stroke-linecap="square">
+        <path d="M24,96 L24,32 L92,32"/>
+        <path d="M24,64 L58,32"/>
+      </svg>
+      <div class="wordmark">Ironclad Builders</div>
+    </div>
+  </div>
+
+  <p class="rationale">Drawn at a heavier stroke than the rest of the collection — <b>weight as a material fact, not a stylistic choice</b>. The angle bracket references steel framing directly; the diagonal brace turns it into a mark rather than a technical drawing.</p>
+
+  <div class="mockups-label">Applications</div>
+  <div class="mockups-grid">
+    <div class="mock-card"><h5>Business Card</h5>
+      <div class="bc-scene">
+        <div class="bcard front"><svg viewBox="0 0 120 120" fill="none" stroke="#c6a15b" stroke-width="6" stroke-linecap="square"><path d="M24,96 L24,32 L92,32"/><path d="M24,64 L58,32"/></svg><div class="bc-name">Ironclad Builders</div></div>
+        <div class="bcard back"><div class="bc-role">S. Voss</div><div class="bc-rule"></div><div class="bc-info">Project Director<br>+1 617 555 0121<br>ironcladbuilders.com</div></div>
+      </div>
+    </div>
+    <div class="mock-card"><h5>Site Signage &amp; Hoarding</h5>
+      <div class="sf-scene"><div class="sf-sky"></div><div class="sf-awning"></div>
+        <div class="sf-sign"><svg viewBox="0 0 120 120" fill="none" stroke="#c6a15b" stroke-width="8" stroke-linecap="square"><path d="M24,96 L24,32 L92,32"/><path d="M24,64 L58,32"/></svg><span>Ironclad</span></div>
+        <div class="sf-windows"><div></div><div></div><div></div><div></div><div></div><div></div></div>
+        <div class="sf-ground"></div>
+      </div>
+    </div>
+    <div class="mock-card"><h5>Letterhead</h5>
+      <div class="lh-scene"><div class="lh-sheet">
+        <div class="lh-top"><svg viewBox="0 0 120 120" fill="none" stroke="#0a0a0a" stroke-width="8" stroke-linecap="square"><path d="M24,96 L24,32 L92,32"/><path d="M24,64 L58,32"/></svg><span class="lh-brand">Ironclad Builders</span></div>
+        <div class="lh-rule"></div>
+        <div class="lh-line"></div><div class="lh-line"></div><div class="lh-line short"></div>
+        <div class="lh-line" style="margin-top:14px;"></div><div class="lh-line short"></div>
+        <div class="lh-foot">Industrial Way, Detroit</div>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="fmark"><span class="dot"></span><span style="font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:var(--gray);">Noir &amp; Gilt Studio</span><span class="dot"></span></div>
+  <h3>Identity, held to one standard.</h3>
+  <p>Portfolio Volume I — eight marks, black, white, and one weight of gold. Available for commission.</p>
+</footer>
+
+</body>
+</html>
